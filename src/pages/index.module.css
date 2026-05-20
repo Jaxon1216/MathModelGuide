@@ -1,23 +1,363 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
 .heroBanner {
-  padding: 4rem 0;
-  text-align: center;
   position: relative;
   overflow: hidden;
+  padding: 5.5rem 0 3rem;
+}
+
+.heroBanner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(129, 140, 248, 0.16), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.08), transparent 30%);
+  pointer-events: none;
+}
+
+.heroShell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.86fr);
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.eyebrow,
+.sectionEyebrow,
+.panelKicker,
+.workflowLabel {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  color: var(--mmw-text-muted);
+}
+
+.heroTitle,
+.sectionTitle,
+.editorialTitle,
+.ctaTitle,
+.cardTitle,
+.workflowTitle {
+  font-family: var(--mmw-font-display);
+  letter-spacing: -0.03em;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 5.3rem);
+  line-height: 0.98;
+  max-width: 12ch;
+}
+
+.heroAccent {
+  display: block;
+  margin-top: 0.3em;
+  color: var(--mmw-accent-strong);
+}
+
+.heroSubtitle {
+  margin: 0;
+  color: var(--mmw-text-muted);
+  font-size: 1.08rem;
+  letter-spacing: 0.02em;
+}
+
+.heroDescription {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--mmw-text-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.heroActions,
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  min-width: 168px;
+}
+
+.heroPanel,
+.ctaPanel,
+.entryCard,
+.workflowCard {
+  border: 1px solid var(--mmw-border-strong);
+  background: var(--mmw-surface-elevated);
+  box-shadow: var(--mmw-shadow-soft);
+}
+
+.heroPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1.5rem;
+  border-radius: 28px;
+  backdrop-filter: blur(18px);
+}
+
+.panelHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.panelStatus {
+  color: var(--mmw-text-primary);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--mmw-surface-muted);
+  min-height: 120px;
+}
+
+.metricCard strong {
+  font-family: var(--mmw-font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--mmw-text-primary);
+}
+
+.metricCard span,
+.panelRoute strong,
+.panelNote p,
+.cardDescription,
+.workflowDescription,
+.sectionDescription,
+.editorialBody,
+.checkpointDescription {
+  color: var(--mmw-text-secondary);
+  line-height: 1.8;
+}
+
+.panelRouteList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.panelRoute {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  background: var(--mmw-surface-muted);
+  border: 1px solid var(--mmw-border-subtle);
+  text-decoration: none;
+}
+
+.panelRoute:hover {
+  transform: translateY(-1px);
+  border-color: var(--mmw-border-strong);
+}
+
+.panelRouteTag,
+.entryTag {
+  display: inline-flex;
+  width: fit-content;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mmw-text-muted);
+}
+
+.panelNote {
+  padding-top: 0.2rem;
+  border-top: 1px solid var(--mmw-border-subtle);
+}
+
+.panelNote p,
+.cardDescription,
+.workflowDescription,
+.sectionDescription,
+.editorialBody {
+  margin: 0;
+}
+
+.pageMain {
+  padding-bottom: 4rem;
+}
+
+.sectionBlock {
+  padding: 2rem 0 1.4rem;
+}
+
+.sectionHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.6rem;
+  max-width: 56rem;
+}
+
+.sectionTitle,
+.editorialTitle,
+.ctaTitle {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.08;
+}
+
+.entryGrid,
+.workflowGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.entryCard,
+.workflowCard {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 24px;
+}
+
+.cardTitle,
+.workflowTitle,
+.checkpointTitle {
+  margin: 0 0 0.8rem;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.entryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.entryAction {
+  width: fit-content;
+  margin-top: auto;
+  color: var(--mmw-accent-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.editorialSection {
+  padding: 1.8rem 0;
+}
+
+.editorialLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--mmw-border-subtle);
+  border-bottom: 1px solid var(--mmw-border-subtle);
+}
+
+.workflowCard {
+  min-height: 250px;
+}
+
+.workflowLabel {
+  margin-bottom: 1rem;
+}
+
+.checkpointGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.checkpointCard {
+  padding: 1.35rem;
+  border-radius: 22px;
+  border: 1px solid var(--mmw-border-subtle);
+  background: var(--mmw-surface);
+}
+
+.checkpointTitle {
+  font-size: 1.18rem;
+}
+
+.ctaSection {
+  padding-top: 2.4rem;
+}
+
+.ctaPanel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border-radius: 28px;
 }
 
 @media screen and (max-width: 996px) {
   .heroBanner {
-    padding: 2rem;
+    padding: 4rem 0 2.2rem;
+  }
+
+  .heroShell,
+  .editorialLayout,
+  .ctaPanel,
+  .entryGrid,
+  .workflowGrid,
+  .checkpointGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroTitle {
+    max-width: none;
   }
 }
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+@media screen and (max-width: 640px) {
+  .heroBanner {
+    padding: 3rem 0 1.8rem;
+  }
+
+  .heroPanel,
+  .entryCard,
+  .workflowCard,
+  .ctaPanel,
+  .checkpointCard {
+    padding: 1.2rem;
+    border-radius: 22px;
+  }
+
+  .heroActions,
+  .ctaActions {
+    flex-direction: column;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    width: 100%;
+  }
 }

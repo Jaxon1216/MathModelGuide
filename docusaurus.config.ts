@@ -3,15 +3,15 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'MathModelWorkspace',
-  tagline: 'AI 原生数学建模工作空间',
+  title: 'MathModelAgent Docs',
+  tagline: 'MathModelAgent 的部署、配置与使用文档',
   favicon: 'img/favicon.ico',
 
   future: {
     v4: true,
   },
 
-  url: 'https://mathmodelworkspace.dev',
+  url: 'http://localhost:3003',
   baseUrl: '/',
 
   onBrokenLinks: 'warn',
@@ -25,10 +25,7 @@ const config: Config = {
     [
       'classic',
       {
-        docs: {
-          sidebarPath: './sidebars.ts',
-          routeBasePath: 'docs',
-        },
+        docs: false,
         blog: false,
         theme: {
           customCss: './src/css/custom.css',
@@ -37,21 +34,32 @@ const config: Config = {
     ],
   ],
 
+  plugins: [
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        path: 'mathmodelagent',
+        routeBasePath: 'docs',
+        sidebarPath: './sidebars.mathmodelagent.ts',
+      },
+    ],
+  ],
+
   themeConfig: {
     colorMode: {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'MMW',
+      title: 'MathModelAgent',
       items: [
         {
           type: 'docSidebar',
-          sidebarId: 'docsSidebar',
+          sidebarId: 'mathModelAgentSidebar',
           position: 'left',
           label: '文档',
         },
         {
-          href: 'https://github.com/your-org/mathmodelworkspace',
+          href: 'https://github.com/jihe520/MathModelAgent',
           label: 'GitHub',
           position: 'right',
         },
@@ -61,33 +69,35 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: '文档',
+          title: '项目说明',
           items: [
-            {label: '快速开始', to: '/docs/intro'},
-            {label: '工作流', to: '/docs/workflow/overview'},
-            {label: 'CLI 参考', to: '/docs/cli-reference'},
+            {label: '文档概览', to: '/docs'},
+            {label: '授权说明', to: '/docs/project/license'},
           ],
         },
         {
-          title: '指南',
+          title: '快速开始',
           items: [
-            {label: 'Skills 手册', to: '/docs/workflow/overview'},
-            {label: 'Typst 模板', to: '/docs/templates/typst'},
-            {label: 'FAQ', to: '/docs/faq'},
+            {label: '第一步：下载 Docker', to: '/docs/getting-started/install-docker'},
+            {label: '第二步：运行 Docker', to: '/docs/getting-started/start-docker'},
+            {label: '第三步：运行 Compose', to: '/docs/getting-started/docker-deploy'},
+            {label: '第四步：填写 Key', to: '/docs/getting-started/fill-key'},
           ],
         },
         {
-          title: '更多',
+          title: '常见问题',
           items: [
-            {label: 'GitHub', href: 'https://github.com/your-org/mathmodelworkspace'},
+            {label: '模型配置详细说明', to: '/docs/faq/model-config'},
+            {label: '最大聊天次数怎么改', to: '/docs/faq/max-chat-turns'},
+            {label: 'Docker 镜像拉不下来怎么办', to: '/docs/faq/docker-pull-failed'},
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} MathModelWorkspace. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} MathModelAgent Docs. Built with Docusaurus.`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: prismThemes.vsDark,
+      darkTheme: prismThemes.vsDark,
       additionalLanguages: ['bash', 'python', 'json', 'latex'],
     },
   } satisfies Preset.ThemeConfig,

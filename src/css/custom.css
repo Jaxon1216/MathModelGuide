@@ -1,30 +1,273 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap');
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #111827;
+  --ifm-color-primary-dark: #0f172a;
+  --ifm-color-primary-darker: #0b1220;
+  --ifm-color-primary-darkest: #050816;
+  --ifm-color-primary-light: #1f2937;
+  --ifm-color-primary-lighter: #374151;
+  --ifm-color-primary-lightest: #4b5563;
+  --ifm-background-color: #f5f3ee;
+  --ifm-background-surface-color: rgba(255, 255, 255, 0.82);
+  --ifm-color-emphasis-100: #ebe7de;
+  --ifm-color-emphasis-200: #ddd7cb;
+  --ifm-color-emphasis-300: #cfc6b7;
+  --ifm-color-emphasis-700: #4b5563;
+  --ifm-color-emphasis-800: #1f2937;
+  --ifm-color-emphasis-900: #0f172a;
+  --ifm-font-family-base: 'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  --ifm-heading-font-family: 'Noto Serif SC', 'Songti SC', serif;
+  --ifm-code-font-size: 94%;
+  --ifm-line-height-base: 1.75;
+  --ifm-navbar-height: 76px;
+  --ifm-global-radius: 18px;
+  --ifm-button-border-radius: 999px;
+  --ifm-footer-background-color: #0f172a;
+  --ifm-footer-color: rgba(255, 255, 255, 0.75);
+  --ifm-footer-link-color: rgba(255, 255, 255, 0.82);
+  --ifm-footer-title-color: rgba(255, 255, 255, 0.96);
+  --docusaurus-highlighted-code-line-bg: rgba(15, 23, 42, 0.08);
+
+  --mmw-font-display: 'Noto Serif SC', 'Songti SC', serif;
+  --mmw-accent: #6366f1;
+  --mmw-accent-strong: #312e81;
+  --mmw-text-primary: #0f172a;
+  --mmw-text-secondary: #334155;
+  --mmw-text-muted: #64748b;
+  --mmw-surface: rgba(255, 255, 255, 0.62);
+  --mmw-surface-elevated: rgba(255, 255, 255, 0.78);
+  --mmw-surface-muted: rgba(15, 23, 42, 0.04);
+  --mmw-border-subtle: rgba(15, 23, 42, 0.08);
+  --mmw-border-strong: rgba(15, 23, 42, 0.12);
+  --mmw-shadow-soft: 0 22px 60px rgba(15, 23, 42, 0.08);
+  --mmw-code-bg: #1e1e1e;
+  --mmw-code-toolbar: #252526;
+  --mmw-code-border: #2d2d30;
+  --mmw-code-text: #d4d4d4;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-color-primary: #e2e8f0;
+  --ifm-color-primary-dark: #cbd5e1;
+  --ifm-color-primary-darker: #94a3b8;
+  --ifm-color-primary-darkest: #64748b;
+  --ifm-color-primary-light: #f8fafc;
+  --ifm-color-primary-lighter: #ffffff;
+  --ifm-color-primary-lightest: #ffffff;
+  --ifm-background-color: #09090b;
+  --ifm-background-surface-color: rgba(18, 18, 23, 0.84);
+  --ifm-color-emphasis-100: #15161b;
+  --ifm-color-emphasis-200: #1e2028;
+  --ifm-color-emphasis-300: #272b36;
+  --ifm-color-emphasis-700: #dbe1ea;
+  --ifm-color-emphasis-800: #eff3f8;
+  --ifm-color-emphasis-900: #ffffff;
+  --docusaurus-highlighted-code-line-bg: rgba(148, 163, 184, 0.16);
+
+  --mmw-accent: #8b9cff;
+  --mmw-accent-strong: #c7d2fe;
+  --mmw-text-primary: #f8fafc;
+  --mmw-text-secondary: rgba(226, 232, 240, 0.82);
+  --mmw-text-muted: rgba(148, 163, 184, 0.88);
+  --mmw-surface: rgba(255, 255, 255, 0.03);
+  --mmw-surface-elevated: rgba(255, 255, 255, 0.04);
+  --mmw-surface-muted: rgba(255, 255, 255, 0.03);
+  --mmw-border-subtle: rgba(255, 255, 255, 0.08);
+  --mmw-border-strong: rgba(255, 255, 255, 0.12);
+  --mmw-shadow-soft: 0 28px 70px rgba(0, 0, 0, 0.34);
+  --mmw-code-bg: #1e1e1e;
+  --mmw-code-toolbar: #252526;
+  --mmw-code-border: #2d2d30;
+  --mmw-code-text: #d4d4d4;
+}
+
+html,
+body {
+  background:
+    radial-gradient(circle at top, rgba(99, 102, 241, 0.08), transparent 28%),
+    var(--ifm-background-color);
+}
+
+body {
+  color: var(--mmw-text-primary);
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.hero__title {
+  font-family: var(--mmw-font-display);
+}
+
+a {
+  transition: color 180ms ease, opacity 180ms ease, transform 180ms ease;
+}
+
+.navbar {
+  background: color-mix(in srgb, var(--ifm-background-color) 76%, transparent);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--mmw-border-subtle);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+
+.navbar__title,
+.footer__title {
+  letter-spacing: 0.02em;
+}
+
+.navbar__link {
+  color: var(--mmw-text-secondary);
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--mmw-text-primary);
+}
+
+.button {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.button--primary {
+  background: linear-gradient(135deg, var(--mmw-accent-strong), var(--mmw-accent));
+  border: none;
+  color: #fff;
+}
+
+.button--secondary {
+  border: 1px solid var(--mmw-border-strong);
+  background: transparent;
+  color: var(--mmw-text-primary);
+}
+
+.button--secondary:hover {
+  background: var(--mmw-surface-muted);
+}
+
+.card,
+.theme-doc-sidebar-container,
+.theme-code-block,
+.pagination-nav__link,
+.table-of-contents {
+  border-color: var(--mmw-border-subtle);
+}
+
+.theme-doc-sidebar-container {
+  background: color-mix(in srgb, var(--ifm-background-color) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.theme-doc-markdown {
+  max-width: 70ch;
+  font-size: 0.95rem;
+}
+
+.theme-doc-markdown > h1:first-child {
+  font-size: clamp(1.76rem, 3vw, 2.58rem);
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+
+.theme-doc-markdown h2 {
+  font-size: clamp(1.38rem, 2.2vw, 1.82rem);
+  line-height: 1.2;
+}
+
+.theme-doc-markdown h3 {
+  font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+  line-height: 1.3;
+}
+
+.theme-doc-markdown p,
+.theme-doc-markdown li {
+  color: var(--mmw-text-secondary);
+}
+
+.menu__link {
+  font-size: 0.93rem;
+}
+
+.table-of-contents__link {
+  font-size: 0.86rem;
+}
+
+@media (min-width: 997px) {
+  .docItemCol {
+    max-width: calc(100% - 220px) !important;
+    padding-right: 0.35rem;
+  }
+
+  .theme-doc-toc-desktop {
+    width: 220px;
+    margin-left: -1rem;
+  }
+
+  .table-of-contents {
+    padding-left: 0.35rem;
+  }
+}
+
+.theme-doc-markdown blockquote {
+  border-left: 2px solid var(--mmw-accent);
+  background: var(--mmw-surface-muted);
+  border-radius: 0 18px 18px 0;
+}
+
+.theme-code-block,
+code {
+  border-radius: 18px;
+}
+
+.theme-code-block {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--mmw-code-border);
+  background: var(--mmw-code-bg) !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+.theme-code-block::before {
+  content: '';
+  display: block;
+  height: 2.5rem;
+  background:
+    radial-gradient(circle at 18px 20px, #ff5f56 0 5px, transparent 6px),
+    radial-gradient(circle at 38px 20px, #ffbd2e 0 5px, transparent 6px),
+    radial-gradient(circle at 58px 20px, #27c93f 0 5px, transparent 6px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0)),
+    var(--mmw-code-toolbar);
+  border-bottom: 1px solid var(--mmw-code-border);
+}
+
+.theme-code-block pre {
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+.theme-code-block code {
+  background: transparent !important;
+  color: var(--mmw-code-text);
+}
+
+.theme-code-block [class*='codeBlockTitle'] {
+  background: var(--mmw-code-toolbar);
+  border-bottom: 1px solid var(--mmw-code-border);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.theme-code-block button,
+.theme-code-block [class*='copyButton'] {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }

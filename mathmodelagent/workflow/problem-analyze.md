@@ -59,11 +59,8 @@ AI 生成分析后会暂停，展示子问题表：
 
 ## 验证
 
-```bash
-python .cursor/skills/problem-analyze/scripts/validate.py -c <competition-id>
-```
+Agent 自动检查以下条件：
 
-检查项：
 - `report/problem_breakdown.md` 存在且 > 20 行
 - 包含子问题表（至少 2 行）
 - 每个子问题都有候选模型

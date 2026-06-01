@@ -82,8 +82,8 @@ const checkpoints = [
 
 const heroFacts = [
   {value: '4', label: '个部署步骤'},
+  {value: '10', label: '个工作流阶段'},
   {value: '3', label: '篇常见问题'},
-  {value: '1', label: '条推荐路径'},
 ];
 
 function HomepageHeader() {
@@ -273,6 +273,31 @@ export default function Home(): ReactNode {
               {checkpoints.map((item) => (
                 <CheckpointCard key={item.title} {...item} />
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={clsx(styles.sectionBlock, styles.ctaSection)}>
+          <div className="container">
+            <div className={styles.ctaPanel}>
+              <div>
+                <span className={styles.sectionEyebrow}>Modeling Workflow</span>
+                <Heading as="h2" className={styles.ctaTitle}>
+                  部署完成后，了解十步建模工作流
+                </Heading>
+                <p className={styles.sectionDescription}>
+                  MathModelAgent 将数学建模竞赛分为 10 个阶段：题目分析 → 数据预处理 → 建模 → 敏感性分析 → 学术写作 → 构建 PDF → AI 报告 → 全文审查。
+                </p>
+              </div>
+
+              <div className={styles.ctaActions}>
+                <Link className={clsx('button button--primary button--lg', styles.primaryAction)} to="/docs/workflow/overview">
+                  查看工作流概览
+                </Link>
+                <Link className={clsx('button button--secondary button--lg', styles.secondaryAction)} to="/docs/reference/algorithm-selection">
+                  算法选择指南
+                </Link>
+              </div>
             </div>
           </div>
         </section>

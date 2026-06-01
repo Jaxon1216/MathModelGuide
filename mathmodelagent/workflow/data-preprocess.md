@@ -44,11 +44,8 @@ sidebar_position: 3
 
 ## 验证
 
-```bash
-python .cursor/skills/data-preprocess/scripts/validate.py -c <competition-id>
-```
+Agent 自动检查以下条件：
 
-检查项：
 - `notebooks/00_preprocess.ipynb` 存在且合法
 - `data/processed.csv` 存在且非空
 - `data/quality_report.csv` 存在

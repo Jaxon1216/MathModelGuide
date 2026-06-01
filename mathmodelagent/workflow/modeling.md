@@ -14,13 +14,13 @@ sidebar_position: 4
 
 ## 调用方式
 
-逐题调用，明确说明在解决哪个问题：
+逐题处理，在对话中明确说明在解决哪个问题：
 
 ```
-/modeling 第一问：预测各博主新增关注数
-/modeling 第二问：预测用户新关注行为
-/modeling 第三问：在线状态+互动关系预测
-/modeling 第四问：时段级互动预测
+"帮我建模第一问：预测各博主新增关注数"
+"开始第二问：预测用户新关注行为"
+"建模第三问：在线状态+互动关系预测"
+"第四问：时段级互动预测"
 ```
 
 ## 每题输出
@@ -64,11 +64,8 @@ sidebar_position: 4
 
 ## 验证
 
-```bash
-python .cursor/skills/modeling/scripts/validate.py -c <competition-id>
-```
+Agent 自动检查以下条件：
 
-检查项：
 - 至少一个 `notebooks/0*_problem*.ipynb` 存在
 - 至少一个 `figures/p*_*.pdf` 存在
 - 至少一个 `results/p*_summary.csv` 存在

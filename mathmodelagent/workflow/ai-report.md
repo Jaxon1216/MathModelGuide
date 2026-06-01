@@ -69,6 +69,4 @@ were independently created and verified by team members.
 
 ## 验证
 
-```bash
-python .cursor/skills/ai-report/scripts/validate.py -c <competition-id>
-```
+Agent 自动检查 `report/ai_report.md` 是否存在且格式符合 COMAP 规范。

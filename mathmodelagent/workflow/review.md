@@ -65,6 +65,4 @@ Review 完成后，AI 会展示汇总：
 
 ## 验证
 
-```bash
-python .cursor/skills/review/scripts/validate.py -c <competition-id>
-```
+Agent 自动检查 `report/review_report.md` 是否生成。

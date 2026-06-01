@@ -14,7 +14,7 @@ const config: Config = {
   url: 'http://localhost:3003',
   baseUrl: '/',
 
-  onBrokenLinks: 'warn',
+  onBrokenLinks: 'throw',
 
   i18n: {
     defaultLocale: 'zh-Hans',
@@ -69,19 +69,20 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: '项目说明',
-          items: [
-            {label: '文档概览', to: '/docs'},
-            {label: '授权说明', to: '/docs/project/license'},
-          ],
-        },
-        {
           title: '快速开始',
           items: [
             {label: '第一步：下载 Docker', to: '/docs/getting-started/install-docker'},
             {label: '第二步：运行 Docker', to: '/docs/getting-started/start-docker'},
             {label: '第三步：运行 Compose', to: '/docs/getting-started/docker-deploy'},
             {label: '第四步：填写 Key', to: '/docs/getting-started/fill-key'},
+          ],
+        },
+        {
+          title: '建模工作流',
+          items: [
+            {label: '工作流概览', to: '/docs/workflow/overview'},
+            {label: '算法选择决策指南', to: '/docs/reference/algorithm-selection'},
+            {label: 'Typst 模板', to: '/docs/reference/typst-template'},
           ],
         },
         {

@@ -76,11 +76,8 @@ Skill 内置了 6 篇 O 奖论文的结构分析（见 `reference/` 目录），
 
 ## 验证
 
-```bash
-python .cursor/skills/academic-writing/scripts/validate.py -c <competition-id>
-```
+Agent 自动检查以下条件：
 
-检查项：
 - `report/paper.md` 存在且 > 200 行
 - 不含遗留的 LaTeX 命令
 - `report/abstract.md` 或 paper.md 中的 Abstract 在 100-400 词之间

@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # LaTeX 模板（可选）
 
-MMW 保留了传统 LaTeX 模板作为可选方案，适合已熟悉 LaTeX 的团队。
+MathModelAgent 保留了传统 LaTeX 模板作为可选方案，适合已熟悉 LaTeX 的团队。
 
 ## 模板位置
 
@@ -49,7 +49,7 @@ pdflatex main.tex
 
 ## 从 LaTeX 迁移到 Typst
 
-参考 [Typst 模板页面](typst) 的 "LaTeX → Typst 对照" 表格。
+参考 [Typst 模板页面](typst-template) 的 "LaTeX → Typst 对照" 表格。
 
 主要变化：
 - `\begin{...}...\end{...}` → 函数调用 `#func(...)`

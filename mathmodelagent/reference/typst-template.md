@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Typst 模板
 
-MMW 默认使用 Typst 排版，内置美赛模板。
+MathModelAgent 默认使用 Typst 排版，内置美赛模板。
 
 ## 为什么选 Typst
 

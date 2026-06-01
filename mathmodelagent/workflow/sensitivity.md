@@ -70,6 +70,4 @@ print(f"95% CI: [{ci[0]:.4f}, {ci[1]:.4f}]")
 
 ## 验证
 
-```bash
-python .cursor/skills/sensitivity/scripts/validate.py -c <competition-id>
-```
+Agent 自动检查 `notebooks/sensitivity.ipynb`、`figures/sens_*.pdf`、`results/sens_summary.csv` 是否生成。

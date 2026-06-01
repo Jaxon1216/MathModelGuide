@@ -22,7 +22,7 @@ report/paper.md  →  pandoc -t typst  →  report/paper.typ  →  typst compile
 
 ### 通过 Agent
 
-在 Cursor 聊天中输入 `/typst-build`，Agent 自动执行构建。
+在 MathModelAgent 前端对话中发送"编译 PDF"或"构建论文"，Agent 自动执行构建。
 
 ### 手动命令（在竞赛目录内）
 
@@ -33,7 +33,7 @@ typst compile report/paper.typ out/paper.pdf --root .
 
 ## Typst 模板
 
-MMW 内置美赛模板，包含：
+MathModelAgent 内置美赛模板，包含：
 
 - 页头格式（Team Control Number + Page X of Y）
 - Summary Sheet
@@ -42,13 +42,13 @@ MMW 内置美赛模板，包含：
 - 备忘录格式（`#memo`）
 - AI 报告页（`#ai-report-section`）
 
-详见 [Typst 模板指南](../templates/typst)。
+详见 [Typst 模板指南](../reference/typst-template)。
 
 ## 常见构建问题
 
 | 问题 | 解决方案 |
 |------|---------|
-| pandoc not found | Dev Containers 内自动包含；本地需 `brew install pandoc` |
+| pandoc not found | Docker 容器内自动包含；本地需 `brew install pandoc` |
 | typst compile 报错 | 检查路径大小写、图片文件是否存在 |
 | PDF 超 25 页 | 运行 `/review` 获取瘦身建议 |
 | 水平线不渲染 | pandoc → typst 已知问题，替换为 `#horizontalrule` |
@@ -56,11 +56,8 @@ MMW 内置美赛模板，包含：
 
 ## 验证
 
-```bash
-python .cursor/skills/typst-build/scripts/validate.py -c <competition-id>
-```
+Agent 自动检查以下条件：
 
-检查项：
 - `out/paper.pdf` 存在且 > 1KB
 - `report/paper.typ` 存在
 - PDF 页数合理（1-30 页）

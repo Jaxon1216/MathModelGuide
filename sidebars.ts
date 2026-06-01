@@ -10,6 +10,7 @@ const sidebars: SidebarsConfig = {
         'getting-started/install-docker',
         'getting-started/dev-containers',
         'getting-started/without-docker',
+        'getting-started/env-config',
       ],
     },
     {
@@ -18,6 +19,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'workflow/overview',
         'workflow/problem-analyze',
+        'workflow/algorithm-selection',
         'workflow/data-preprocess',
         'workflow/modeling',
         'workflow/sensitivity',

@@ -18,28 +18,18 @@ const sidebars: SidebarsConfig = {
       items: [
         {
           type: 'doc',
-          id: 'getting-started/install-docker',
-          label: '第一步：下载 Docker',
+          id: 'getting-started/setup-docker',
+          label: '安装并启动 Docker',
         },
         {
           type: 'doc',
-          id: 'getting-started/start-docker',
-          label: '第二步：运行 Docker',
+          id: 'getting-started/deploy',
+          label: '部署项目',
         },
         {
           type: 'doc',
-          id: 'getting-started/docker-deploy',
-          label: '第三步：进入项目并运行 Compose',
-        },
-        {
-          type: 'doc',
-          id: 'getting-started/fill-key',
-          label: '第四步：填写 Key',
-        },
-        {
-          type: 'doc',
-          id: 'getting-started/env-config',
-          label: '环境变量配置（可选）',
+          id: 'getting-started/configure-model',
+          label: '配置模型',
         },
       ],
     },

@@ -71,10 +71,9 @@ const config: Config = {
         {
           title: '快速开始',
           items: [
-            {label: '第一步：下载 Docker', to: '/docs/getting-started/install-docker'},
-            {label: '第二步：运行 Docker', to: '/docs/getting-started/start-docker'},
-            {label: '第三步：运行 Compose', to: '/docs/getting-started/docker-deploy'},
-            {label: '第四步：填写 Key', to: '/docs/getting-started/fill-key'},
+            {label: '安装并启动 Docker', to: '/docs/getting-started/setup-docker'},
+            {label: '部署项目', to: '/docs/getting-started/deploy'},
+            {label: '配置模型', to: '/docs/getting-started/configure-model'},
           ],
         },
         {

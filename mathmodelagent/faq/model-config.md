@@ -4,157 +4,72 @@ sidebar_position: 2
 
 # 模型配置详细说明
 
-如果你只是第一次启动项目，先去看：
+## 配置字段
 
-- [第四步：填写 Key](../getting-started/fill-key)
+前端 API 配置弹窗和 `backend/.env.dev` 共享以下字段，分别对应四个角色（coordinator、modeler、coder、writer）：
 
-这页不是“最快上手版”，而是把模型配置里真正容易混淆的细节拆开讲清楚。
+| 字段 | 说明 | 必填 |
+|------|------|------|
+| API 类型 | `openai-chat`、`openai-responses`、`anthropic` | 是 |
+| API Key | 模型服务 API Key | 是 |
+| Base URL | 官方 API 留空；中转/代理服务填代理地址（末尾带 `/v1`） | 否 |
+| Model ID | `provider/model` 格式，如 `openai/gpt-4.1` | 是 |
+| 上下文窗口 | token 上限 | 否 |
+| OpenAlex Email | 文献检索功能需要，在 [OpenAlex](https://openalex.org/) 注册 | 否 |
 
-## 先看当前前端到底有哪些字段
+未选 API 类型时默认走 `openai-chat`。
 
-当前前端 API 配置弹窗定义在：
+## API 类型
 
-- `frontend/src/pages/chat/components/ApiDialog.vue`
+三种选项覆盖主流服务：
 
-页面里现在有这几类输入：
+- `openai-chat`：兼容 OpenAI Chat Completions 协议的服务（包括大多数中转/代理）
+- `openai-responses`：OpenAI Responses API
+- `anthropic`：Anthropic Messages API
 
-- `API 类型`
-- `API Key`
-- `Base URL`
-- `Model ID`
-- `上下文窗口（token）`
-- `OpenAlex Email`
+## Model ID 格式
 
-并且会分别给四个角色配置模型：
+项目通过 LiteLLM 兼容多家 provider，使用 `provider/model` 格式区分 provider 和具体 model。
 
-- `coordinator`
-- `modeler`
-- `coder`
-- `writer`
-
-对应的前端持久化 store 在：
-
-- `frontend/src/stores/apiKeys.ts`
-
-## API 类型该怎么选
-
-当前前端给出的选项是：
-
-- `openai-chat`
-- `openai-responses`
-- `anthropic`
-
-这同样可以在 `ApiDialog.vue` 里直接看到。
-
-如果你拿的是兼容 OpenAI 协议的服务，大多数情况下会落在 `openai-chat` 或 `openai-responses` 这条线上；如果你直接走 Anthropic 体系，则选 `anthropic`。
-
-如果你什么都没选，当前前端验证逻辑会优先按 `openai-chat` 走，这也是最常见的默认路径。
-
-## Model ID 为什么建议写成 `provider/model`
-
-项目自己的教程和 README 都在强调这件事。
-
-原因很简单：MathModelAgent 当前通过 LiteLLM 兼容多家模型服务，`provider/model` 这种写法更适合区分“走哪家 provider”和“用哪个 model”。
-
-你可以直接参考 LiteLLM 官方 providers 列表：
-
-- https://docs.litellm.ai/docs/providers
-
-## 两种最常见的填写场景
-
-### 场景一：你使用官方 API
-
-一般做法：
-
-- `API Key` 填你自己的 key
-- `Base URL` 留空，或者保持默认官方地址
-- `Model ID` 按 `provider/model` 形式写
-
-例如：
-
-```env
-COORDINATOR_API_KEY=xxx
-COORDINATOR_MODEL=gemini/gemini-2.5-flash-preview-04-17
+```text
+gemini/gemini-2.5-flash-preview-04-17
+openai/DeepSeek-V3-Fast
+deepseek/deepseek-chat
 ```
 
-### 场景二：你使用中转或代理服务
+支持列表：https://docs.litellm.ai/docs/providers
 
-这时除了 `API Key` 和 `Model ID`，还要额外填：
+## 配置场景
 
-- `Base URL`
+### 使用官方 API
 
-例如：
+- `API Key` 填官方 key
+- `Base URL` 留空
+- `Model ID` 按 `provider/model` 格式
+
+### 使用中转/代理服务
+
+额外填写 `Base URL`：
 
 ```env
-COORDINATOR_API_KEY=xxxx
-COORDINATOR_MODEL=openai/DeepSeek-V3-Fast
 COORDINATOR_BASE_URL=https://your-proxy.example.com/v1
 ```
 
-## 页面里点“保存”之后，配置到底存到哪里
+## 配置保存机制
 
-这里必须分清两层：
+- **前端**：通过浏览器 localStorage 持久化，记住填写内容
+- **后端**：前端保存时调用 `/save-api-config`，写入当前进程的 `settings` 对象（运行时生效，不写回 `.env.dev` 文件）
 
-### 前端本地持久化
+长期默认值应配置在 `backend/.env.dev` 中。
 
-前端会通过 Pinia 持久化当前配置，定义在：
+## OpenAlex Email
 
-- `frontend/src/stores/apiKeys.ts`
+文献检索功能依赖此字段。未填写时 `OpenAlexScholar.search_papers()` 会抛出错误。不需要文献检索功能可留空。
 
-也就是说，**浏览器侧会记住你填过的内容**。
+## 一键验证失败排查
 
-### 后端运行时设置
-
-页面调用的后端接口在：
-
-- `backend/app/routers/modeling_router.py`
-
-其中 `/save-api-config` 会把这些值写进后端当前进程的 `settings` 对象，例如：
-
-- `COORDINATOR_API_KEY`
-- `COORDINATOR_MODEL`
-- `COORDINATOR_BASE_URL`
-- `OPENALEX_EMAIL`
-
-但这里要注意：**这是运行时更新，不等于自动帮你写回环境变量文件。**
-
-如果你希望某些设置成为长期默认值，还是应该回到后端环境变量或部署配置里处理。
-
-## OpenAlex Email 是干什么的
-
-前端弹窗里有一个单独的 `OpenAlex Email` 输入项，这不是装饰字段。
-
-对应后端实现可以直接看：
-
-- `backend/app/tools/openalex_scholar.py`
-
-当前实现里，如果没有提供 email，`OpenAlexScholar.search_papers()` 会直接抛出：
-
-- `配置OpenAlex邮箱获取访问文献权利`
-
-所以如果你需要项目里的文献检索相关能力，`OpenAlex Email` 不是可有可无。
-
-## 如果一键验证失败，优先排查什么
-
-当前后端验证接口同样在 `modeling_router.py` 里，页面常见失败原因大致是：
-
-- `API Key` 无效或已过期
-- `Model ID` 不存在
-- `Base URL` 填错
-- 你把官方 API 和中转 API 的填法混用了
-
-## 最后给一个最实用的判断顺序
-
-如果你现在只想把参数填对，按这个顺序查：
-
-1. `API Type` 选对没
-2. `API Key` 可用没
-3. `Model ID` 是否写成了更稳的 `provider/model`
-4. 如果走中转，`Base URL` 是否正确
-5. 如果用文献相关能力，`OpenAlex Email` 是否填了
-
-## 下一步
-
-- [填写 Key](../getting-started/fill-key)
-- [最大聊天次数怎么改](max-chat-turns)
-- [Docker 镜像拉不下来怎么办](docker-pull-failed)
+1. API 类型是否正确
+2. API Key 是否有效
+3. Model ID 是否存在（检查 provider/model 拼写）
+4. 使用中转时 Base URL 是否正确
+5. 使用文献检索时 OpenAlex Email 是否填写

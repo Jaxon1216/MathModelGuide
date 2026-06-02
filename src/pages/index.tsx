@@ -10,58 +10,45 @@ import styles from './index.module.css';
 const entryRoutes = [
   {
     label: '第一步',
-    title: '先下载 Docker',
+    title: '安装并启动 Docker',
     description:
-      '第一次部署不要先研究模型参数，先把 Docker 装好。对 macOS、Windows、Linux 来说，这都是最省事的入口。',
-    to: '/docs/getting-started/install-docker',
-    action: '看第一步',
+      '安装 Docker Desktop（macOS/Windows）或 Docker Engine（Linux），验证 docker info 正常返回。',
+    to: '/docs/getting-started/setup-docker',
+    action: '开始',
   },
   {
     label: '第二步',
-    title: '确认 Docker 真在运行',
+    title: '部署项目',
     description:
-      '应用装好了还不够，真正的标准是 `docker info` 能正常返回。先把 Docker 自己跑通，再进项目。',
-    to: '/docs/getting-started/start-docker',
-    action: '看第二步',
+      '克隆项目，创建 .env.dev，执行 docker compose up -d --build 启动服务。',
+    to: '/docs/getting-started/deploy',
+    action: '开始',
   },
   {
     label: '第三步',
-    title: '进入项目并运行 Compose',
+    title: '配置模型',
     description:
-      '等 Docker 可用后，再进入项目目录执行 `docker compose up -d --build`，把前端、后端和 Redis 一次性拉起来。',
-    to: '/docs/getting-started/docker-deploy',
-    action: '看第三步',
-  },
-  {
-    label: '第四步',
-    title: '页面打开后再填写 Key',
-    description:
-      '页面能打开以后，最后再去填 `API Type`、`API Key`、`Model ID` 这些字段。到这一步，项目才算真的能用。',
-    to: '/docs/getting-started/fill-key',
-    action: '看第四步',
+      '在前端 UI 填写 API Key、Model ID 等参数，或通过 .env.dev 文件批量配置。',
+    to: '/docs/getting-started/configure-model',
+    action: '开始',
   },
 ];
 
 const readingFlow = [
   {
-    label: '01 · 先装 Docker',
+    label: '01 · 安装并启动 Docker',
     title: '先把运行环境装起来',
-    description: '第一次部署先把 Docker 装好，不要一上来就研究模型参数，顺序错了只会让问题越看越乱。',
+    description: '安装 Docker Desktop 或 Docker Engine，启动后验证 docker info 正常返回。',
   },
   {
-    label: '02 · 再确认 Docker 可用',
-    title: '标准不是装完，而是 `docker info` 正常',
-    description: '应用装上了不等于 Docker 已经真的跑起来。第二步的目标只有一个：确保 Docker daemon 可以正常工作。',
+    label: '02 · 部署项目',
+    title: '克隆项目并启动服务',
+    description: '进入项目目录，创建 .env.dev，执行 docker compose up -d --build。',
   },
   {
-    label: '03 · 进入项目跑 Compose',
-    title: '把前后端和 Redis 一次拉起来',
-    description: '只有当前三项服务都起来了，浏览器里能打开前端页面，你才有必要继续看 Key 怎么填。',
-  },
-  {
-    label: '04 · 最后填 Key',
-    title: '让项目真正开始工作',
-    description: '服务起来以后，再去填 `API Key`、`Model ID` 和可选的 `Base URL`。部署问题和模型配置问题不要混着排查。',
+    label: '03 · 配置模型',
+    title: '填写 Key 让项目开始工作',
+    description: '在前端页面填写 API Key、Model ID 等参数，或通过 .env.dev 文件配置。',
   },
 ];
 
@@ -81,7 +68,7 @@ const checkpoints = [
 ];
 
 const heroFacts = [
-  {value: '4', label: '个部署步骤'},
+  {value: '3', label: '个部署步骤'},
   {value: '10', label: '个工作流阶段'},
   {value: '3', label: '篇常见问题'},
 ];
@@ -96,18 +83,18 @@ function HomepageHeader() {
           <span className={styles.eyebrow}>MathModelAgent Documentation</span>
           <Heading as="h1" className={styles.heroTitle}>
             MathModelAgent
-            <span className={styles.heroAccent}>先把它跑起来，再慢慢配细节</span>
+            <span className={styles.heroAccent}>三步部署，把项目跑起来</span>
           </Heading>
           <p className={styles.heroSubtitle}>{siteConfig.tagline}</p>
           <p className={styles.heroDescription}>
             {siteConfig.title}
-            这套文档现在不再让你先自己判断入口，而是把第一次部署压成四步：下载 Docker、运行 Docker、进入项目跑 compose、最后填写 key。其他问题统一放到常见问题里。
+            这套文档将第一次部署分为三步：安装 Docker、部署项目、配置模型。其他问题放在常见问题中。
           </p>
           <div className={styles.heroActions}>
             <Link className={clsx('button button--primary button--lg', styles.primaryAction)} to="/docs">
               先看文档概览
             </Link>
-            <Link className={clsx('button button--secondary button--lg', styles.secondaryAction)} to="/docs/getting-started/install-docker">
+            <Link className={clsx('button button--secondary button--lg', styles.secondaryAction)} to="/docs/getting-started/setup-docker">
               从第一步开始
             </Link>
           </div>
@@ -116,7 +103,7 @@ function HomepageHeader() {
         <div className={styles.heroPanel}>
           <div className={styles.panelHeader}>
             <span className={styles.panelKicker}>按顺序往下做</span>
-            <span className={styles.panelStatus}>第一次部署就按下面四步走，不要来回跳。</span>
+            <span className={styles.panelStatus}>第一次部署就按下面三步走。</span>
           </div>
 
           <div className={styles.metricGrid}>
@@ -217,8 +204,8 @@ export default function Home(): ReactNode {
           <div className="container">
             <SectionHeading
               eyebrow="Entry Points"
-              title="第一次部署就按这四步往下做"
-              description="现在不再把快速开始和各种问题混在一起。先把四步做完，部署之外的问题统一放进常见问题。"
+              title="第一次部署就按这三步往下做"
+              description="安装 Docker → 部署项目 → 配置模型。部署之外的问题统一放进常见问题。"
             />
 
             <div className={styles.entryGrid}>
@@ -239,7 +226,7 @@ export default function Home(): ReactNode {
                 </Heading>
               </div>
               <p className={styles.editorialBody}>
-                这套站点现在最重要的事情不是“信息更多”，而是顺序更清楚。第一次部署只做四件事，其他问题全部后置。
+                这套站点最重要的不是信息多，而是顺序清楚。第一次部署只做三件事，其他问题后置。
               </p>
             </div>
           </div>
@@ -250,7 +237,7 @@ export default function Home(): ReactNode {
             <SectionHeading
               eyebrow="Read Order"
               title="建议按这个顺序阅读"
-              description="先装 Docker，再确认 Docker 可用，再跑 Compose，最后填 Key。不要把部署和配置混在一起处理。"
+              description="安装并启动 Docker，克隆项目并执行 docker compose up，最后配置模型 Key。"
             />
 
             <div className={styles.workflowGrid}>
@@ -316,7 +303,7 @@ export default function Home(): ReactNode {
                 <Link className={clsx('button button--primary button--lg', styles.primaryAction)} to="/docs">
                   从概览开始
                 </Link>
-                <Link className={clsx('button button--secondary button--lg', styles.secondaryAction)} to="/docs/getting-started/install-docker">
+                <Link className={clsx('button button--secondary button--lg', styles.secondaryAction)} to="/docs/getting-started/setup-docker">
                   打开第一步
                 </Link>
               </div>
